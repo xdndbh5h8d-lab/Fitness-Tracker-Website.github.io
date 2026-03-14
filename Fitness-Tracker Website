@@ -1,0 +1,459 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Ihr intelligenter Fitness-Begleiter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-left: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Specs Section */
+        .specs {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .specs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: #667eea;
+        }
+
+        .spec-content h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pricing .section-title {
+            color: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            color: #333;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 3px solid #ff6b6b;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul li {
+                margin-left: 1rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li class="logo">⌚ FitTrack Pro</li>
+            <li>
+                <a href="#features">Funktionen</a>
+            </li>
+            <li>
+                <a href="#specs">Specs</a>
+            </li>
+            <li>
+                <a href="#pricing">Preise</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ihr Weg zu einem gesünderen Leben beginnt hier</h1>
+            <p>Der FitTrack Pro begleitet Sie 24/7 - messen Sie Ihre Fitness, überwachen Sie Ihre Gesundheit und erreichen Sie Ihre Ziele.</p>
+            <a href="#pricing" class="cta-button">Jetzt kaufen - 149€</a>
+        </div>
+        <div class="hero-image">
+            <div style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                <div style="font-size: 8rem;">⌚</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Warum FitTrack Pro?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Herzfrequenz-Monitoring</h3>
+                <p>Kontinuierliche Überwachung Ihrer Herzfrequenz rund um die Uhr für optimale Trainingsergebnisse.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👣</div>
+                <h3>Schrittzähler</h3>
+                <p>Präzise Aufzeichnung Ihrer täglichen Schritte, Distanz und verbrannten Kalorien.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">😴</div>
+                <h3>Schlaf-Tracking</h3>
+                <p>Analysieren Sie Ihre Schlafphasen und verbessern Sie Ihre Schlafqualität.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💧</div>
+                <h3>Wasserdicht</h3>
+                <p>Bis 50m wasserdicht - perfekt für Schwimmen und Wassersport.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔋</div>
+                <h3>7 Tage Akkulaufzeit</h3>
+                <p>Lange Akkulaufzeit ohne häufiges Aufladen - bis zu 7 Tage am Stück.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Smart Notifications</h3>
+                <p>Erhalten Sie Benachrichtigungen direkt am Handgelenk - Anrufe, SMS & Apps.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs" id="specs">
+        <h2 class="section-title">Technische Daten</h2>
+        <div class="specs-container">
+            <div class="spec-item">
+                <div class="spec-icon">📱</div>
+                <div class="spec-content">
+                    <h4>Display</h4>
+                    <p>1.4" AMOLED Touchscreen<br>454 x 454 Pixel Auflösung<br>Always-On Display</p>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">⚡</div>
+                <div class="spec-content">
+                    <h4>Akku</h4>
+                    <p>300 mAh Lithium-Polymer<br>Bis zu 7 Tage Laufzeit<br>Magnetisches Laden</p>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">📡</div>
+                <div class="spec-content">
+                    <h4>Konnektivität</h4>
+                    <p>Bluetooth 5.0<br>GPS + GLONASS<br>Kompatibel mit iOS & Android</p>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">🏃</div>
+                <div class="spec-content">
+                    <h4>Sportmodi</h4>
+                    <p>Über 100 Sportarten<br>Automatische Erkennung<br>VO2 Max Messung</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Wählen Sie Ihr Paket</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Basic</h3>
+                <div class="price">149€<span>/einmalig</span></div>
+                <ul>
+                    <li>FitTrack Pro Armband</li>
+                    <li>Ladekabel</li>
+                    <li>Bedienungsanleitung</li>
+                    <li>1 Jahr Garantie</li>
+                    <li>Basis App Zugriff</li>
+                </ul>
+                <a href="#" class="cta-button" style="background: #667eea;">Kaufen</a>
+            </div>
+           
+            <div class="pricing-card featured">
+                <span class="badge">Beliebt</span>
+                <h3>Premium</h3>
+                <div class="price">199€<span>/einmalig</span></div>
+                <ul>
+                    <li>FitTrack Pro Armband</li>
+                    <li>Zusätzliches Armband</li>
+                    <li>Schutzfolie</li>
+                    <li>Premium App (1 Jahr)</li>
+                    <li>Erweiterte Analysen</li>
+                    <li>2 Jahre Garantie</li>
+                </ul>
+                <a href="#" class="cta-button">Kaufen</a>
+            </div>
+           
+            <div class="pricing-card">
+                <h3>Sport Edition</h3>
+                <div class="price">249€<span>/einmalig</span></div>
+                <ul>
+                    <li>FitTrack Pro Sport</li>
+                    <li>3 Wechselarmbänder</li>
+                    <li>Herzfrequenz-Gurt</li>
+                    <li>Premium App (lebenslang)</li>
+                    <li>Personal Trainer Zugang</li>
+                    <li>3 Jahre Garantie</li>
+                </ul>
+                <a href="#" class="cta-button" style="background: #667eea;">Kaufen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 FitTrack Pro. Alle Rechte vorbehalten.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Ihr Partner für Gesundheit und Fitness</p>
+    </footer>
+
+</body>
+</html>
+```
